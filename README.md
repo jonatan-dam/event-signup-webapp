@@ -1,23 +1,17 @@
-# Event sign-up web app (Spring MVC)
+# Event sign-up web app
 
-A web app for signing up participants for an event. It has user registration, login/logout, server-side input validation and a participant list that only logged-in users can see. University group assignment (DAT108, HVL, autumn 2024).
+Course project in DAT108 at HVL, autumn 2024. A Spring MVC app where people sign up for an event. Users register and log in, and only logged-in users can see the list of participants.
 
-## Highlights
-- **Secure password storage:** a random 16-byte salt per user plus PBKDF2 hashing (`PassordService`). Passwords are never stored in plain text.
-- **Validation:** Bean Validation plus a custom `InputValidator` for names, phone numbers and passwords, with unit tests
-- **Session-based login** through a small `LoginUtil` helper, so protected pages redirect when no one is logged in
-- **No credentials in code:** database login is read from the `DB_USER` / `DB_PASSWORD` environment variables
+Passwords are stored as salted PBKDF2 hashes, input is validated on the server, and the database login is read from the environment variables `DB_USER` and `DB_PASSWORD`.
 
-## Tech
-Java 17 · Spring Boot · Spring MVC · Spring Data JPA · PostgreSQL · JSP/JSTL · JUnit · Maven
+Built with Java 17, Spring Boot, Spring MVC, Spring Data JPA, JSP and PostgreSQL.
 
-## Running
+## Running it
+
 ```bash
 export DB_USER=... DB_PASSWORD=...
 cd dat108-oblig4-del2
-./mvnw spring-boot:run   # then open http://localhost:8080
+mvn spring-boot:run
 ```
-The database schema is in `dat108-oblig4-del2/deltager.sql`.
 
-## Screenshots
-<!-- Add 2 screenshots: sign-up form and participant list -->
+Then open http://localhost:8080. The database schema is in `dat108-oblig4-del2/deltager.sql`.
